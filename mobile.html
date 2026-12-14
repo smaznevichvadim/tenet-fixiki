@@ -152,7 +152,7 @@ button{touch-action:manipulation}
  #garage #cars{width:min(90vw,158vh);flex-wrap:nowrap}#garage #cars button{width:20%;font-size:13px}
  #garage #chooser button{padding:2px 16px}#garage #traitGlow{font-size:12px;margin:0 0 5px}
  #garage footer button{padding:9px 22px}#garage #loop19{font-size:11px;margin-top:5px}
- #hud #nav{display:none}#hud #hint{max-width:41vw;font-size:11px}
+ #hud #nav{padding:2px}#hud #map{width:93px;height:51px}#hud #hint{max-width:41vw;font-size:11px}
  #touchDrive button{font-size:24px}#touchDrive #toolsMob button{height:34px}
 }
 @media(orientation:portrait){
@@ -1230,7 +1230,7 @@ for(let b of document.querySelectorAll('[data-drive]')){
 }
 function tapKey(code){onkeydown({code,preventDefault(){}});keys.delete(code)}
 $('recoverMob').onclick=()=>tapKey('KeyR')
-$('radarMob').onclick=()=>tapKey('KeyG')
+$('radarMob').onclick=()=>{tapKey('KeyG');noteGlow(done>=5?'К ёлке!':ping18>t?'Сигналы на карте':'Радар через '+Math.ceil(pulse18-t)+' с')}
 $('garageMob').onclick=()=>{if(loss18)pause();else garage()}
 $('restartMob').onclick=()=>{if(showing19)init19();else reset17();pause()}
 $('soundMob').onclick=()=>{mute=!mute;$('soundMob').textContent=mute?'Включить звук':'Выключить звук';audioOn()}
