@@ -47,7 +47,7 @@
 #traitGlow{font-size:14px;color:#8effdd;margin:-.6vh 0 1.6vh}
 #info{overflow:auto;max-height:92vh}
 @media(max-width:940px){#glowHUD{top:128px;font-size:11px}#hud #hint{font-size:11px;padding:5px}#hud #teamFix{bottom:48px}}
-</style><div id="hud" hidden><section id="glowHUD"></section><section id="resultGlow" hidden><div id="summaryWin"></div><button type="button" id="replayWin"><span aria-hidden="true">↻</span> Играть ещё раз</button></section><section class="crewFix" id="teamFix"></section><section class="crewFix" hidden id="finishFix"></section><div id="clock18"><b id="time18">5:00</b><div id="bars18"></div><small id="hits18"></small></div><div id="job"><small id="zone"></small><b id="task"></b><span id="status"></span></div><div id="dash"><small id="model"></small><b id="speed"></b> км/ч</div><div id="nav"><canvas id="map" width="216" height="118"></canvas></div><span id="hint">WASD　 Движение　 ·　 G　 Радар　 ·　 V　 Выйти　 ·　 Колесо　 Масштаб</span></div>
+</style><div id="hud" hidden><section id="glowHUD"></section><section id="resultGlow" hidden><div id="summaryWin"></div><button type="button" id="replayWin"><span aria-hidden="true">↻</span> Играть ещё раз</button></section><section class="crewFix" hidden id="finishFix"></section><div id="clock18"><b id="time18">5:00</b><div id="bars18"></div><small id="hits18"></small></div><div id="job"><small id="zone"></small><strong id="remaining"></strong><section class="crewFix" id="teamFix"></section><b id="task"></b><span id="status"></span></div><div id="dash"><small id="model"></small><b id="speed"></b> км/ч</div><div id="nav"><canvas id="map" width="216" height="118"></canvas></div><span id="hint">WASD　 Движение　 ·　 G　 Радар　 ·　 V　 Выйти　 ·　 Колесо　 Масштаб</span></div>
 <section id="actions" hidden><button id="swap">Гараж　X</button> <button id="help">?　Помощь</button></section>
 <div id="toaster" hidden></div>
 <style>
@@ -174,6 +174,21 @@ button{touch-action:manipulation}
 #cameraMob button:active{color:#61ffca}
 @media(orientation:landscape) and (max-height:420px){#touchDrive #cameraMob button{height:34px}}
 #hud #hint{pointer-events:none}
+
+#hud #job{padding:7px 10px;width:178px;box-sizing:border-box;background:rgba(10,30,51,.93)}
+#hud #job #zone,#hud #job #remaining{display:block;color:white;text-transform:none;font:800 clamp(16px,4.9vw,20px)/1.15 Arial;white-space:nowrap;letter-spacing:-.3px}
+#hud #job #remaining{color:#ffdc81;font-size:clamp(16px,4.6vw,18px)}
+#hud #job #teamFix{display:flex;position:static;transform:none;gap:4px;margin:4px 0}
+#hud #job #teamFix span{flex:1;height:28px;border-radius:7px;overflow:visible}
+#hud #job #teamFix span[data-state="·"]{opacity:.55;filter:grayscale(.85)}
+#hud #job #teamFix span[data-state="·"] b{display:none}
+#hud #job #teamFix b{bottom:-2px;right:-2px;padding:0 2px;color:#052c30;background:#75ffda;font:900 11px/13px Arial}
+#hud #job #task{font:700 12px/14px Arial}
+@media(orientation:portrait){
+#hud #clock18{top:calc(var(--t) + 124px)}
+#hud #glowHUD{top:calc(var(--t) + 124px);left:auto;right:var(--r);transform:none;max-width:51vw}
+}
+@media(max-height:350px){#hud #job #teamFix span{height:20px}#hud #job #zone{font-size:17px}}
 </style><section id="touchDrive" hidden>
 <div id="steer"><button data-drive="KeyA" aria-label="Влево">←</button><button data-drive="KeyD" aria-label="Вправо">→</button></div>
 <div id="toolsMob"><button id="recoverMob">На дорогу</button><button id="radarMob">Радар</button></div>
@@ -923,7 +938,7 @@ const giftArt20=Array.from({length:5},(_,i)=>'<img class="heroFix" src="'+faces[
 function teamView(end=false){
  return crew.map((im,j)=>{
  let n=end||goals[j][3]?'✓':'·'
- return '<span style="--tone:'+tones[j]+';animation-delay:-'+j*.32+'s"><img src="'+im.src+'">'+(end?'':'<b>'+n+'</b>')+'</span>'
+ return '<span data-state="'+n+'" style="--tone:'+tones[j]+';animation-delay:-'+j*.32+'s"><img src="'+im.src+'">'+(end?'':'<b>'+n+'</b>')+'</span>'
  }).join('')
 }
 $('castFix').innerHTML=teamView(true)
@@ -931,6 +946,8 @@ let lastCount=-1
 function updateTeam(){
  if(lastCount===done)return
  lastCount=done
+ $('zone').textContent=done>=5?'Все в сборе!':'Собрано '+done+' из 5'
+ $('remaining').textContent=done>=5?'К ёлке!':'Осталось '+(5-done)
  $('teamFix').innerHTML=teamView()
  $('finishFix').hidden=done!==6
  if(done===6)$('finishFix').innerHTML=teamView(true)
@@ -1188,7 +1205,7 @@ if(t-impact<.36){c.strokeStyle='rgba(255,73,45,'+(.36-t+impact)*2+')';c.lineWidt
 if(loss18){c.fillStyle='#0a1a2cde';c.fillRect(0,0,W,H);c.textAlign='center';c.fillStyle='#ffdf8d';c.font='800 38px Arial';c.fillText(loss18,W/2,H/2);c.fillStyle='white';c.font='600 17px Arial';c.fillText('★ '+game.points+'  ·  Собрано '+done+' / 5   •   Новый рейс через '+Math.ceil(delay18),W/2,H/2+42);return}
 if(hide)return
 let target=foot?[x,y,'К машине']:target17()
-$('zone').textContent=(camX>snow(camY)?['СНЕЖНАЯ ДОЛИНА','ЗЕЛЁНАЯ ДОЛИНА','ЗОЛОТАЯ ДОЛИНА'][season]:camX>76?'ПЕРЕВАЛ':'ЗИМНИЙ ПОРТ')+'　 /　 ⚡ '+min(5,done)+' ИЗ 5'
+
 let [p18,d18]=nearest18()
 $('task').textContent=done===6?'Команда у ёлки за '+fmt18(game.run):target?(foot||done===5?target[2]:'Фиксик '+direction18(target))+'　'+round(hypot(target[0]-camX,target[1]-camY))+' м':d18<17?'Совсем рядом!':d18<37?'Тепло · осмотрите квартал':x>80?'Вернитесь в город':'Ищите по всему городу'
 $('status').textContent='Бак '+round(gas)+'%　 •　 Кузов '+hp+'%　 •　 '+(chains?'Цепи ✓':'★ '+stars+'　B')+(done<5?(pulse18>t?'　G через '+Math.ceil(pulse18-t)+' с':'　G · радар'):'')
