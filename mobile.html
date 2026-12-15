@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b203b"><title>TENET × Фиксики • Зажги ёлку!</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b203b"><title>TENET × Фиксики • Зажги ёлку! HD</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#101e24;color:#fff;font:600 14px "Segoe UI",sans-serif}canvas{display:block}button{background:#20353c;color:white;border:1px solid #ffffff36;cursor:pointer;padding:12px 17px;border-radius:7px;font:inherit}button:hover,button.sel{background:#c9fa70;color:#172528}#hud{pointer-events:none}#hud>div{position:absolute;background:#102027e8;border:1px solid #ffffff20;border-radius:13px;padding:14px 19px;box-shadow:0 6px 24px #172b3433}small{display:block;letter-spacing:2px;color:#c9fa70;font-size:10px;font-weight:800}#job{top:22px;left:22px}#job b{display:block;font-size:20px;margin-top:4px}#dash{bottom:22px;left:22px}#dash b{font:700 40px Arial;letter-spacing:-2px;margin-right:7px}#hud #nav{right:22px;bottom:22px;padding:7px}#hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:#102027dc;padding:11px 16px;border-radius:8px;font-size:12px;white-space:nowrap}#actions{position:absolute;top:22px;right:22px}#garage{position:absolute;inset:0;background:linear-gradient(90deg,#0c1920f5,#122633cc 36%,#10202844),linear-gradient(0deg,#0c1a21cc,transparent 65%);display:flex;align-items:center;padding:7vw}#garage[hidden],[hidden]{display:none!important}h1{font:italic 1000 min(7vw,12vh)/.94 Arial;margin:20px 0;letter-spacing:-.06em}p{color:#dbe5e8;line-height:1.6;font-weight:400}#art{position:absolute;left:45%;width:52vw;top:50%;transform:translateY(-50%)}#cars{display:flex;gap:6px;margin:24px 0}#go{background:#c9fa70;color:#16232a;font-weight:800;min-width:215px}#go:hover{background:white}#toaster{position:absolute;top:20%;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:8px;background:#102027ed;color:#c9fa70}#info{position:absolute;inset:12% 25%;background:#102027f7;border-radius:17px;padding:32px;overflow:auto;line-height:1.9}#info b{color:#c9fa70}@media(max-width:930px){#hint{display:none}#cars button{padding:9px}#info{inset:6%}#garage{padding:4vw}}
 
@@ -90,10 +90,10 @@
 <div id="traitGlow"></div><footer><button id="go">В путь　↵</button><button id="demo19">▶ Автопилот</button></footer>
 <label id="loop19"><input type="checkbox" id="repeat19" checked> Повторять показ после салюта</label></section>
 <section id="info" hidden><h2>Пауза</h2>
-<p>Удерживай газ справа и рули стрелками слева. Красная кнопка тормозит, затем включает задний ход.</p>
+<p>Удерживай газ справа и рули стрелками слева. Красная кнопка тормозит, затем включает задний ход. Кнопки − и + меняют масштаб. Если игра тормозит, выбери экономную графику.</p>
 <p>Следуй за жёлтой стрелкой к пяти Фиксикам. Потом бирюзовая стрелка покажет путь к ёлке. Если застрял, нажми «На дорогу».</p>
 <p>Щит защищает от ударов, а фиолетовая пауза замораживает таймер на 30 секунд. Жёлтые стрелки на дороге — трамплин!</p>
-<button id="resume">Продолжить</button><button id="restartMob">Сначала</button><button id="soundMob">Звук</button><button id="fullMob">Во весь экран</button><button id="garageMob">В гараж</button></section>
+<button id="resume">Продолжить</button><button id="restartMob">Сначала</button><button id="soundMob">Звук</button><button id="qualityMob">Графика · Высокая</button><button id="fullMob">Во весь экран</button><button id="garageMob">В гараж</button></section>
 <script type="application/octet-stream" id="bin0"></script><script type="application/octet-stream" id="bin1"></script><script type="application/octet-stream" id="bin2"></script><script type="application/octet-stream" id="bin3"></script><script type="application/octet-stream" id="bin4"></script><style>
 body{font-family:system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;--l:max(10px,env(safe-area-inset-left));--r:max(10px,env(safe-area-inset-right));--b:max(10px,env(safe-area-inset-bottom));--t:max(8px,env(safe-area-inset-top));--pad:clamp(54px,9vw,88px)}
 button{touch-action:manipulation}
@@ -168,10 +168,16 @@ button{touch-action:manipulation}
  #toaster{width:80%}
 }
 </style>
-<section id="touchDrive" hidden>
+<style>
+#touchDrive #cameraMob{right:var(--r);bottom:calc(var(--b) + var(--pad) + 8px)}
+#touchDrive #cameraMob button{height:40px;width:44px;font:700 23px/1 system-ui;border-radius:14px;background:#10263ed9}
+#cameraMob button:active{color:#61ffca}
+@media(orientation:landscape) and (max-height:420px){#touchDrive #cameraMob button{height:34px}}
+#hud #hint{pointer-events:none}
+</style><section id="touchDrive" hidden>
 <div id="steer"><button data-drive="KeyA" aria-label="Влево">←</button><button data-drive="KeyD" aria-label="Вправо">→</button></div>
 <div id="toolsMob"><button id="recoverMob">На дорогу</button><button id="radarMob">Радар</button></div>
-<div id="pedals"><button data-drive="KeyS" id="backMob">↓<small>НАЗАД</small></button><button data-drive="KeyW" id="gasMob">↑<small>ГАЗ</small></button></div></section>
+<div id="cameraMob"><button aria-label="Отдалить камеру" id="farMob">−</button><button aria-label="Приблизить камеру" id="nearMob">+</button></div><div id="pedals"><button data-drive="KeyS" id="backMob">↓<small>НАЗАД</small></button><button data-drive="KeyW" id="gasMob">↑<small>ГАЗ</small></button></div></section>
 <script>
 const $=id=>document.getElementById(id),names=['T4','T7','T8','T9','A8']
 const C=$('scene'),c=C.getContext('2d'),m=$('map').getContext('2d'),pi=Math.PI,{cos,sin,abs,hypot,min,max,floor,round}=Math,clamp=(x,l,h)=>max(l,min(h,x))
@@ -181,7 +187,16 @@ function rand(){return (seed=seed*16807%2147483647)/2147483647}
 function road(X){let u=max(0,X-85);return (sin(u*.039)*19+sin(u*.078)*4.5)*min(u/35,1)}
 for(let p of goals)p[1]=road(p[0])+1.9
 function snow(Y){return 290+14*sin(Y*.13)+8*cos(Y*.28)}
-function resize(){W=innerWidth;H=innerHeight;dpr=min(1.5,devicePixelRatio||1,1250/max(W,H));C.width=W*dpr;C.height=H*dpr;C.style.width=W+'px';C.style.height=H+'px';c.setTransform(dpr,0,0,dpr,0,0);k=clamp(min(W/36,H/22),10,24)*zoom*.79}
+let lowRes=false
+function resize(){
+ W=Math.max(1,innerWidth);H=Math.max(1,innerHeight)
+ const maxPixels=lowRes?1024000:3100000
+ dpr=min(lowRes?1.5:3,Math.max(1.5,devicePixelRatio||1),Math.sqrt(maxPixels/(W*H)),(lowRes?1500:2560)/max(W,H))
+ const w=round(W*dpr),h=round(H*dpr)
+ if(C.width!==w||C.height!==h){C.width=w;C.height=h}
+ C.style.width=W+'px';C.style.height=H+'px';c.setTransform(w/W,0,0,h/H,0,0)
+ k=clamp(min(W/24,H/18),12,33)*zoom
+}
 onresize=()=>{resize();dirty=true};resize()
 function P(X,Y,h=0){return [W*.5+((X-camX)-(Y-camY))*.7071*k,H*.52+((X-camX)+(Y-camY))*.4101*k-h*.815*k]}
 function poly(ps,col){c.beginPath();for(let p of ps)c.lineTo(...p);c.closePath();c.fillStyle=col;c.fill()}
@@ -282,7 +297,7 @@ for(let o of near(X,Y,10)){
  return o.type
 }return false}
 function paved(X,Y){return X<=75&&(abs(Y-round(Y/36)*36)<5.4||abs(X-round(X/36)*36)<5.4)}
-const world=$('world'),gl=world.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
+const world=$('world'),gl=world.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'})
 if(!gl){$('go').textContent='Нужен WebGL 2';throw Error('WebGL 2')}
 const program=gl.createProgram()
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\n'+src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s)}
@@ -846,7 +861,7 @@ let [u,b]=point19(d-1.6),[U,B]=point19(d+1.6)
 return Math.atan2(B-b,U-u)}
 function init19(){
 if(!showing19){oldZoom19=zoom;oldSeason19=season}
-showing19=true;hide=false;season=0;zoom=1.28;resize();reset17()
+showing19=true;hide=false;season=0;zoom=1.32;resize();reset17()
 for(let i=0;i<5;i++){goals[i][0]=parcels19[i][0];goals[i][1]=parcels19[i][1]}
 auto=true;dist19=elapsed19=hold19=acc19=0;wall18=performance.now()
 $('hud').classList.add('present');$('help').textContent='Ⅱ　Пауза';$('swap').textContent='Завершить показ　X'
@@ -931,7 +946,7 @@ function beacon(i,X,Y){
  let w=h*im.naturalWidth/im.naturalHeight
  c.drawImage(im,u-w/2,b-h-hop*h*.6,w,h)
  }
- let r=clamp(H*.043,22,39),mid=b-r-24-hop*8
+ let r=clamp(H*.043,24,39),mid=b-r-24-hop*8
  c.strokeStyle='#193248';c.lineWidth=3;c.beginPath();c.moveTo(u,b-6);c.lineTo(u,mid);c.stroke()
  poly([[u-10,mid+r-3],[u,b-5],[u+10,mid+r-3]],col)
  ellipse(u,mid,r+4,r+4,'#112439')
@@ -991,7 +1006,7 @@ if(foot){if(hypot(px-x,py-y)<4){foot=false;return}say('Подойдите к м�
 if(abs(v)>1){say('Сначала остановитесь');return}
 for(let s of [-1,1]){px=x-s*2*sin(a);py=y+s*2*cos(a);if(!blocked(px,py,.35)){foot=true;v=side=0;return}}
 say('Мало места для выхода')}
-function scale(z){zoom=clamp(zoom*z,.75,2.55);resize()}
+function scale(z){zoom=clamp(zoom*z,.88,2.08);resize()}
 onwheel=e=>{if(!menu&&!paused)scale(e.deltaY<0?1.12:1/1.12)}
 onkeyup=e=>keys.delete(e.code)
 onblur=()=>{keys.clear();if(!menu&&!paused&&!showing19)pause()}
@@ -1181,7 +1196,7 @@ if(showing19)$('task').textContent=done===6?'Вся команда у ёлки!'
 $('speed').textContent=round(abs(v)*3.6);$('model').textContent=foot?'ПЕШКОМ':'TENET '+names[car]+(auto?'　 AUTO':'')
 if(target){let [U,B]=P(...target.slice(0,2)),dx=U-W/2,dy=B-H*.52,an=Math.atan2(dy,dx)
 if(hypot(dx,dy)>.01){
- let radius=min(H*.17,Math.max(52,k*3.65),Math.max(44,hypot(dx,dy)-19))+2*sin(t*5)
+ let radius=min(H*.31,Math.max(58,k*3.35),Math.max(k*2.88+8,hypot(dx,dy)-19))+2*sin(t*5)
  c.save();c.translate(W/2+cos(an)*radius,H*.52+sin(an)*radius);c.rotate(an)
  c.shadowBlur=6;c.shadowColor='#132441'
  poly([[23,0],[-15,18],[-9,0],[-15,-18]],'#102c42')
@@ -1229,6 +1244,13 @@ for(let b of document.querySelectorAll('[data-drive]')){
  b.oncontextmenu=e=>e.preventDefault()
 }
 function tapKey(code){onkeydown({code,preventDefault(){}});keys.delete(code)}
+$('nearMob').onclick=()=>scale(1.16)
+$('farMob').onclick=()=>scale(1/1.16)
+$('qualityMob').onclick=()=>{
+ lowRes=!lowRes
+ $('qualityMob').textContent=lowRes?'Графика · Экономная':'Графика · Высокая'
+ resize()
+}
 $('recoverMob').onclick=()=>tapKey('KeyR')
 $('radarMob').onclick=()=>{tapKey('KeyG');noteGlow(done>=5?'К ёлке!':ping18>t?'Сигналы на карте':'Радар через '+Math.ceil(pulse18-t)+' с')}
 $('garageMob').onclick=()=>{if(loss18)pause();else garage()}
